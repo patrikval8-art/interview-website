@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Q&A</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+    body {background: #eef1f5; scroll-behavior: smooth; overflow-x: hidden;}
+
+    section {min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 60px 20px; position: relative; color: #222; overflow: hidden;}
+
+    .hero {text-align: center; padding: 120px 20px; max-width: 1000px; position: relative; z-index: 2;}
+
+    /* Glass effect behind question */
+    .question-wrapper {
+      position: relative;
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      z-index: 1;
+      overflow: hidden;
+      animation: glassPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes glassPulse {
+      0% {transform: scale(1); background: rgba(255, 255, 255, 0.15);}
+      50% {transform: scale(1.02); background: rgba(255, 255, 255, 0.25);}
+      100% {transform: scale(1); background: rgba(255, 255, 255, 0.15);}
+    }
+
+    .question {font-size: 2.2rem; font-weight: 700; text-transform: uppercase; color: #111;}
+    .answer {font-size: 1.3rem; line-height: 1.8; margin-bottom: 30px;}
+
+    .img-row {display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px;}
+    .img-row img {width: 100%; max-width: 300px; border-radius: 20px; cursor: pointer; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.2)); transition: transform 0.3s;}
+    .img-row img:hover {transform: scale(1.05);}
+
+    /* SECTION 5 — large images stacked */
+    #q5 .img-row {
+      flex-direction: column;
+      gap: 40px;
+      max-width: 900px;
+      margin: 40px auto 0;
+    }
+
+    #q5 .img-row img {
+      max-width: 100%;
+      width: 100%;
+      border-radius: 25px;
+    }
+
+    .img-caption {
+      font-size: 1.1rem;
+      margin-top: 10px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    /* Hero section backgrounds */
+    #q1 {background: linear-gradient(135deg, #dff1ff, #b3d6ff);}
+    #q2 {background: linear-gradient(135deg, #ffe8f3, #ffc3dd);}
+    #q3 {background: linear-gradient(135deg, #e4ffe9, #bcffd0);}
+    #q4 {background: linear-gradient(135deg, #fff7dc, #ffe9a8);}
+    #q5 {background: linear-gradient(135deg, #f0e0ff, #d3b3ff);}
+    #q6 {background: linear-gradient(135deg, #ffebe0, #ffb38f);}
+
+    /* Animated blobs */
+    .blob-container {position: fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:-1;}
+    .blob {position:absolute; width:400px; height:400px; background: radial-gradient(circle at 30% 30%, #a3c9ff, #5b8dff); filter: blur(120px); opacity:0.55; border-radius:50%; animation: float 18s infinite ease-in-out;}
+    .blob:nth-child(2){background: radial-gradient(circle at 30% 30%, #ffb3d1, #ff6fa8); width:500px; height:500px; animation-duration:22s; animation-direction:reverse;}
+    .blob:nth-child(3){background: radial-gradient(circle at 30% 30%, #d1ffd6, #7dff9c); width:450px; height:450px; animation-duration:26s;}
+    @keyframes float {0%{transform:translate(-10%,-10%) scale(1);}50%{transform:translate(20%,30%) scale(1.25);}100%{transform:translate(-10%,-10%) scale(1);}}
+
+
+    /* Scroll reveal */
+    section .heading-animate {opacity:0; transform:translateY(40px); transition: all 0.8s ease;}
+    section.visible .heading-animate {opacity:1; transform:translateY(0);}
+
+    /* LIGHTBOX GALLERY */
+    #lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    }
+
+    @media(max-width:768px){
+      .hero {padding: 80px 15px;}
+      .question {font-size: 1.8rem;}
+      .answer {font-size: 1.1rem;}
+      .question-wrapper {padding: 15px 25px;}
+      .img-row img {max-width: 250px;}
+    }
+
+    #q2 .img-row img,
+#q3 .img-row img,
+#q4 .img-row img {
+  max-width: 500px;   
+  width: 100%;
+  border-radius: 25px;
+}
+  </style>
+</head>
+<body>
+
+  <!-- 🔥 LIGHTBOX -->
+  <div id="lightbox"><img src="" alt=""></div>
+
+  <div class="blob-container">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- Sections -->
+  <!-- (ALL your sections stay the same, only #5 layout changed) -->
+
+  <!-- SECTION 1 -->
+  <section id="q1">
+    <div class="hero">
+      <div class="question-wrapper heading-animate">
+        <h2 class="question">1. Imate li iskustva sa CMS sustavima?</h2>
+      </div>
+      <p class="answer heading-animate">Da, imam iskustva s CMS sustavima. Na prethodnom poslu radio sam u CMS-u koji je razvila agencija Lauris za upravljanje web sadržajem. Također imam iskustva s WordPressom i HubSpotom, gdje sam uređivao sadržaj, objave, blogove i osnovne vizualne elemente.</p>
+
+      <div class="img-row heading-animate">
+        <img src="images/wordpress.svg" alt="WordPress Logo" />
+        <img src="images/hubspot.png" alt="HubSpot Logo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="q2">
+    <div class="hero">
+      <div class="question-wrapper heading-animate">
+        <h2 class="question">2. Kako biste optimizirali fotografiju za web?</h2>
+      </div>
+      <p class="answer heading-animate">Fotografiju optimiziram tako da je prilagodim stvarnoj dimenziji potrebnoj za web, komprimiram bez vidljivog gubitka kvalitete te pravilno imenujem i dodam alt-tekst radi SEO-a. <br>Po potrebi radim i konverziju PNG/JPG datoteka u WebP format radi bržeg učitavanja i bolje optimizacije.</p>
+
+      <div class="img-row heading-animate">
+        <img src="images/imageForWeb.webp" alt="Optimized Image Example" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="q3">
+    <div class="hero">
+      <div class="question-wrapper heading-animate">
+        <h2 class="question">3. Kako provjeriti izgled stranice na mobilnom uređaju?</h2>
+      </div>
+
+      <p class="answer heading-animate">Koristio bih Inspect Element u pregledniku i opciju Toggle Device Toolbar kako bih provjerio kako stranica izgleda i funkcionira na različitim mobilnim uređajima.</p>
+
+      <div class="img-row heading-animate">
+        <img src="images/mobileView.png" alt="DevTools Mobile Preview" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="q4">
+    <div class="hero">
+      <div class="question-wrapper heading-animate">
+        <h2 class="question">4. Alat za provjeru brzine web stranice</h2>
+      </div>
+      <p class="answer heading-animate">Koristio bih Google PageSpeed Insights i prvo bih provjerio vrijeme učitavanja stranice i preporuke za optimizaciju resursa, poput kompresije slika i minimiziranja skripti.</p>
+
+      <div class="img-row heading-animate">
+        <img src="images/psi.png" alt="PageSpeed Insights" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 (Updated) -->
+  <section id="q5">
+    <div class="hero">
+      <div class="question-wrapper heading-animate">
+        <h2 class="question">5. Prijedlog za unaprjeđenje aminess.com</h2>
+      </div>
+
+      <p class="answer heading-animate">
+        Jedan od prijedloga za unaprjeđenje naslovnice aminess.com bio bi poboljšati čitljivost navigacije. Predložio bih dodavanje suptilnog crnog overlaya s 30% opacitijem preko video pozadine u headeru i blagim background-blurom (200px) kako bi navigacija postala čitljivija bez narušavanja estetike.
+      </p>
+
+      <div class="img-row heading-animate">
+        <div>
+          <img src="images/Aminess before.png" alt="Aminess Before" />
+          <p class="img-caption">Prije — navigacija se gubi zbog svijetlog videa</p>
+        </div>
+
+        <div>
+          <img src="images/Aminess after.png" alt="Aminess After" />
+          <p class="img-caption">Nakon — overlay + blur poboljšavaju čitljivost</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="q6">
+    <div class="hero">
+      <div class="question-wrapper heading-animate">
+        <h2 class="question">6. Marketinške kampanje koje su me impresionirale</h2>
+      </div>
+
+      <p class="answer heading-animate">
+       U posljednje vrijeme posebno me impresionirala kampanja “Korkyra” koju je radio Promosapiens. Fokus na autentična iskustva otoka Korčule, humor i storytelling čine kampanju vrlo privlačnom i drugačijom od standardnih turističkih komunikacija.
+      </p>
+
+      <div class="img-row heading-animate">
+        <img src="images/korkyra-1.jpg" />
+        <img src="images/korkyra-2.jpg" />
+        <img src="images/korkyra-3.jpg" />
+        <img src="images/korkyra-4.jpg" />
+        <img src="images/korkyra-5.jpg" />
+        <img src="images/korkyra-6.jpg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- JS -->
+  <script>
+    // SCROLL REVEAL
+    const sections = document.querySelectorAll('section');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.8;
+      sections.forEach(sec => {
+        if (sec.getBoundingClientRect().top < trigger) sec.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // LIGHTBOX
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+
+    document.querySelectorAll("img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = "flex";
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
